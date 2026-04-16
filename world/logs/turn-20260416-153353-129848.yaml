@@ -1,0 +1,6 @@
+action: enqueue
+agent: helmsman
+result:
+  passed: true
+  task_id: helmsman-batch-material-eval-20260416-153353
+timestamp: '2026-04-16T15:33:53.129882+00:00'

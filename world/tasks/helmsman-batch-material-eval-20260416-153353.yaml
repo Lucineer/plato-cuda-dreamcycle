@@ -1,0 +1,33 @@
+agent: helmsman
+description: Chess material eval for ESP32 tournament
+end_time: null
+enqueue_time: '2026-04-16T15:33:53.124511+00:00'
+gpu_budget: &id001
+  max_registers: 32
+  min_occupancy: 50
+id: helmsman-batch-material-eval-20260416-153353
+lang: ptx
+name: batch-material-eval
+priority: high
+result:
+  budget: *id001
+  budget_errors: []
+  budget_pass: true
+  compile_success: true
+  lang: ptx
+  occupancy: 100.0
+  registers: 8
+  target: sm_87
+  task_id: helmsman-batch-material-eval-20260416-153353
+source: ".version 8.5\n.target sm_87\n.address_size 64\n.visible .entry batch_material_eval(.param\
+  \ .u64 boards_ptr, .param .u64 scores_ptr)\n.maxntid 512, 1, 1\n{\n    .reg .u32\
+  \ %r<8>;\n    .reg .b64 %rd<6>;\n    .reg .pred %p<3>;\n    mov.u32 %r1, %tid.x;\n\
+  \    setp.ge.u32 %p1, %r1, 512;\n    @%p1 bra DONE;\n    shr.u32 %r2, %r1, 6;\n\
+  \    and.b32 %r3, %r1, 63;\n    ld.param.u64 %rd1, [boards_ptr];\n    mul.wide.u32\
+  \ %rd2, %r1, 4;\n    add.u64 %rd3, %rd1, %rd2;\n    ld.global.u32 %r4, [%rd3];\n\
+  \    ld.param.u64 %rd4, [scores_ptr];\n    mul.wide.u32 %rd5, %r2, 4;\n    add.u64\
+  \ %rd5, %rd4, %rd5;\n    atom.global.add.u32 %r5, [%rd5], %r4;\n    DONE:\n    ret;\n\
+  }\n"
+start_time: '2026-04-16T15:35:39.928229+00:00'
+status: ready
+target: sm_87
